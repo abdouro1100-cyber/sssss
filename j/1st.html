@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Velmoryx — Hoodies</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0a0a0a;
+      --text:#f5f5f5;
+      --muted:rgba(245,245,245,.72);
+      --line:rgba(245,245,245,.14);
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --r:18px;
+      --max:1120px;
+      --focus: rgba(255,255,255,.32);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      background: var(--bg);
+      font-family:"Tajawal", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      letter-spacing:.2px;
+      overflow-x:hidden;
+    }
+    html[data-lang="fr"] body{
+      font-family:"Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(var(--max), calc(100% - 40px)); margin:0 auto}
+
+    /* Background */
+    .bg{
+      position:fixed; inset:0; z-index:-2;
+      background:
+        radial-gradient(900px 520px at 15% 15%, rgba(255,255,255,.08), transparent 62%),
+        radial-gradient(900px 520px at 85% 20%, rgba(255,255,255,.06), transparent 62%),
+        radial-gradient(900px 520px at 55% 80%, rgba(255,255,255,.05), transparent 64%),
+        linear-gradient(180deg, #0b0b0b, #070707);
+    }
+    .grain{
+      position:fixed; inset:-40px; z-index:-1;
+      pointer-events:none;
+      opacity:.14;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+      transform: rotate(1deg);
+      mix-blend-mode: overlay;
+    }
+    .torn{
+      position:absolute; left:0; right:0; height:64px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06)),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.0) 0 14px, rgba(0,0,0,.22) 14px 15px);
+      opacity:.85;
+      mask-image: radial-gradient(80px 22px at 10% 60%, transparent 38%, black 39%),
+                  radial-gradient(90px 26px at 35% 42%, transparent 38%, black 39%),
+                  radial-gradient(110px 30px at 60% 58%, transparent 38%, black 39%),
+                  radial-gradient(90px 24px at 80% 45%, transparent 38%, black 39%),
+                  linear-gradient(#000,#000);
+      mask-composite: intersect;
+    }
+    .torn.top{ top:0 }
+    .torn.mid{ top: 92px; opacity:.55; height:54px }
+    .torn.bottom{ bottom:0; height:74px; opacity:.72 }
+
+    /* Topbar */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(10,10,10,.6);
+      border-bottom: 1px solid var(--line);
+    }
+    .top{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding: 14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; font-weight:900;
+      letter-spacing:.7px;
+    }
+    .brand-badge{
+      width:34px; height:34px; border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      display:grid; place-items:center;
+    }
+    nav{ display:flex; align-items:center; gap:18px; color:var(--muted); font-weight:800; }
+    nav a{opacity:.92}
+    nav a:hover{opacity:1}
+    .controls{ display:flex; align-items:center; gap:10px; }
+
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:900;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      display:inline-flex; align-items:center; gap:10px;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.22); }
+    .btn.primary{
+      background:#f3f3f3; color:#0a0a0a; border-color: transparent;
+    }
+    .btn.primary:hover{ background:#ffffff; }
+
+    /* Hero */
+    .hero{ padding: 30px 0 18px; }
+    .logo-center{ text-align:center; margin: 24px 0 18px; }
+    .logo-center .name{
+      font-family:"UnifrakturMaguntia","Inter",serif;
+      font-size: clamp(38px, 6vw, 64px);
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      opacity:.98;
+    }
+
+    .panel{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow:hidden;
+    }
+    .panel::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(600px 240px at 30% 20%, rgba(255,255,255,.12), transparent 60%),
+        radial-gradient(600px 240px at 80% 60%, rgba(255,255,255,.08), transparent 62%);
+      opacity:.5;
+      pointer-events:none;
+    }
+
+    .hero-card{ padding: 22px; }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+      nav{ display:none; }
+    }
+
+    .title{
+      margin:0;
+      font-size: clamp(34px, 4.4vw, 62px);
+      line-height: .98;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      font-weight: 1000;
+    }
+    .sub{
+      margin: 10px 0 14px;
+      color: var(--muted);
+      line-height: 1.85;
+      max-width: 58ch;
+      font-weight: 700;
+    }
+    .checks{
+      display:grid; gap:10px; margin: 14px 0 0;
+      padding:0; list-style:none;
+      color: rgba(245,245,245,.86);
+      font-weight: 900;
+    }
+    .checks li{ display:flex; align-items:center; gap:10px; }
+    .tick{
+      width:22px; height:22px; border-radius:8px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      display:grid; place-items:center;
+      font-size: 14px;
+    }
+
+    /* Product (single image + switch) */
+    .product{ padding: 18px; }
+    .toggle{ display:flex; justify-content:flex-end; margin-bottom: 10px; }
+    .seg{
+      display:flex;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      width: min(360px, 100%);
+    }
+    .seg button{
+      flex:1;
+      border:0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 1000;
+      border-radius: 999px;
+      padding: 10px 12px;
+      cursor:pointer;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      transition: background .12s ease, color .12s ease;
+    }
+    .seg button.active{
+      background: rgba(255,255,255,.12);
+      color: var(--text);
+    }
+
+    .shot{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+      overflow:hidden;
+      position: relative;
+      aspect-ratio: 4 / 5;
+      display:grid;
+      place-items:center;
+      min-height: 360px;
+    }
+    .shot img{
+      width:100%; height:100%;
+      object-fit: cover;
+      display:block;
+      filter: contrast(1.05) brightness(.95);
+      transition: opacity .15s ease;
+    }
+    .shot .cap{
+      position:absolute;
+      bottom:10px;
+      inset-inline-start:10px;
+      inset-inline-end:10px;
+      background: rgba(10,10,10,.6);
+      border:1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      color: var(--muted);
+      font-weight: 1000;
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+
+    /* Form */
+    .section{ padding: 18px 0 44px; }
+    .form-wrap{ padding: 18px; }
+    .section-title{
+      text-align:center;
+      margin: 6px 0 4px;
+      font-size: clamp(22px, 2.8vw, 32px);
+      font-weight: 1000;
+      letter-spacing:.2px;
+    }
+    .section-desc{
+      text-align:center;
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-weight: 700;
+    }
+
+    form{ display:grid; gap: 10px; margin-top: 12px; }
+    .row2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 720px){ .row2{ grid-template-columns: 1fr; } }
+
+    input, select, textarea{
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      outline: none;
+      font-weight: 800;
+      letter-spacing:.2px;
+    }
+    textarea{ min-height: 110px; resize: vertical; }
+    input::placeholder, textarea::placeholder{ color: rgba(245,245,245,.45); }
+    input:focus, select:focus, textarea:focus{
+      border-color: var(--focus);
+      box-shadow: 0 0 0 4px rgba(255,255,255,.06);
+    }
+
+    .helper{
+      text-align:center;
+      color: rgba(245,245,245,.62);
+      font-weight: 800;
+      margin-top: 8px;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .send{ display:flex; justify-content:center; margin-top: 6px; }
+    .whats{
+      padding: 14px 18px;
+      border-radius: 16px;
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      font-weight: 1100;
+      letter-spacing:.4px;
+    }
+    .whats svg{ width:20px; height:20px; }
+    .fine{
+      text-align:center;
+      color: rgba(245,245,245,.5);
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.8;
+      font-weight: 700;
+    }
+
+    /* Language visibility */
+    [data-t]{ display:none; }
+    html[data-lang="ar"] [data-t="ar"]{ display:inline; }
+    html[data-lang="fr"] [data-t="fr"]{ display:inline; }
+
+    .spacer{height:10px}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="grain"></div>
+  <div class="torn top"></div>
+  <div class="torn mid"></div>
+  <div class="torn bottom"></div>
+
+  <header>
+    <div class="container top">
+      <a class="brand" href="#">
+        <span class="brand-badge">✕</span>
+        <span id="logoText">Velmoryx</span>
+      </a>
+
+      <nav>
+        <a href="#preview"><span data-t="ar">معاينة</span><span data-t="fr">Aperçu</span></a>
+        <a href="#order"><span data-t="ar">إرسال التفاصيل</span><span data-t="fr">Envoyer les détails</span></a>
+        <a href="#faq"><span data-t="ar">الأسئلة</span><span data-t="fr">FAQ</span></a>
+      </nav>
+
+      <div class="controls">
+        <button class="btn" id="langBtn" type="button" aria-label="Switch language">
+          🌐 <span id="langLabel">FR</span>
+        </button>
+        <a class="btn primary" href="#order">
+          <span data-t="ar">أرسل الطلب</span><span data-t="fr">Envoyer</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="preview">
+      <div class="logo-center">
+        <div class="name">Velmoryx</div>
+      </div>
+
+      <div class="panel hero-card">
+        <div class="grid">
+          <!-- Left -->
+          <div>
+            <h1 class="title">
+              <span data-t="ar">تصميم هودي مخصص</span>
+              <span data-t="fr">Custom Hoodie Design</span>
+            </h1>
+
+            <p class="sub">
+              <span data-t="ar">اطلب هوديك بتصميمك. املأ التفاصيل ثم أرسل الطلب مباشرة على واتساب بضغطة واحدة.</span>
+              <span data-t="fr">Créez votre hoodie sur mesure. Remplissez les détails puis envoyez votre commande sur WhatsApp en un clic.</span>
+            </p>
+
+            <ul class="checks">
+              <li><span class="tick">✓</span><span data-t="ar">طلب سريع وسهل</span><span data-t="fr">Commande rapide et facile</span></li>
+              <li><span class="tick">✓</span><span data-t="ar">رسالة جاهزة تلقائياً</span><span data-t="fr">Message pré-rempli</span></li>
+              <li><span class="tick">✓</span><span data-t="ar">بدون صفحة دفع</span><span data-t="fr">Sans paiement en ligne</span></li>
+            </ul>
+
+            <div class="spacer"></div>
+            <div class="muted" style="font-weight:900; line-height:1.8;">
+              <span data-t="ar">اللون المتوفر: White فقط.</span>
+              <span data-t="fr">Couleur disponible : White uniquement.</span>
+            </div>
+          </div>
+
+          <!-- Right -->
+          <div class="product">
+            <div class="toggle">
+              <div class="seg" role="tablist" aria-label="Front Back toggle">
+                <button class="active" id="btnFront" type="button" aria-selected="true">Front</button>
+                <button id="btnBack" type="button" aria-selected="false">Back</button>
+              </div>
+            </div>
+
+            <div class="shot">
+              <img id="previewImg" alt="Hoodie preview" src="">
+              <div class="cap" id="capText">
+                <span data-t="ar">الواجهة الأمامية</span><span data-t="fr">Avant</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="order">
+      <div class="panel form-wrap">
+        <h2 class="section-title">
+          <span data-t="ar">أرسل تفاصيل طلبك</span>
+          <span data-t="fr">Envoyez les détails de votre commande</span>
+        </h2>
+        <p class="section-desc">
+          <span data-t="ar">املأ النموذج السريع وسيتم فتح واتساب برسالة جاهزة للطلب.</span>
+          <span data-t="fr">Remplissez ce formulaire et WhatsApp s’ouvrira avec un message prêt à envoyer.</span>
+        </p>
+
+        <form id="orderForm">
+          <div class="row2">
+            <input id="fullName" type="text" required placeholder="الاسم الكامل / Nom complet" />
+            <input id="phone" type="tel" required placeholder="رقم الهاتف / Téléphone" />
+          </div>
+
+          <div class="row2">
+            <select id="size" required>
+              <option value="" disabled selected>المقاس / Taille</option>
+              <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+            </select>
+
+            <input id="qty" type="number" min="1" value="1" required placeholder="الكمية / Quantité" />
+          </div>
+
+          <!-- Wilaya + Shipping (after -500 DA) -->
+          <div class="row2">
+            <select id="wilaya" required>
+              <option value="" disabled selected>الولاية (سعر التوصيل) / Wilaya (Livraison)</option>
+              <!-- options are injected by JS -->
+            </select>
+
+            <select id="side" required>
+              <option value="Front" selected>Front</option>
+              <option value="Back">Back</option>
+              <option value="Both">Both</option>
+            </select>
+          </div>
+
+          <div class="helper">
+            <span data-t="ar">ملاحظة: سعر التوصيل داخل القائمة هو بعد طرح 500 دج.</span>
+            <span data-t="fr">Note : Le prix affiché est après -500 DA.</span>
+          </div>
+
+          <textarea id="notes" placeholder="ملاحظات (نص التصميم، العنوان، موعد التسليم...) / Notes (texte, adresse, délai...)"></textarea>
+
+          <div class="send">
+            <button class="btn primary whats" type="submit">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M16 3C9.4 3 4 8.1 4 14.4c0 2.5.9 4.8 2.4 6.7L5 29l8-1.9c1.1.3 2.2.5 3 .5 6.6 0 12-5.1 12-11.4S22.6 3 16 3Z" stroke="currentColor" stroke-width="2" opacity=".9"/>
+                <path d="M12.6 10.6c-.3-.7-.6-.7-.8-.7h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.2 3.6 5.5 4.9 2.7 1.1 3.3.9 3.9.9.6 0 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.7-.4l-2-.9c-.3-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.5-.6c.2-.2.3-.4.4-.6.1-.2.1-.4 0-.6l-.8-2Z" fill="currentColor" opacity=".9"/>
+              </svg>
+              <span data-t="ar">إرسال على واتساب</span>
+              <span data-t="fr">Envoyer sur WhatsApp</span>
+            </button>
+          </div>
+
+          <div class="fine">
+            <span data-t="ar">بالإرسال، أنت توافق أن يتم التواصل معك عبر واتساب بخصوص الطلب.</span>
+            <span data-t="fr">En envoyant, vous acceptez d’être contacté sur WhatsApp au sujet de votre commande.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="panel form-wrap">
+        <h2 class="section-title">
+          <span data-t="ar">الأسئلة الشائعة</span>
+          <span data-t="fr">FAQ</span>
+        </h2>
+
+        <div style="display:grid; gap:10px; margin-top:12px;">
+          <details class="panel" style="padding:14px; background:rgba(255,255,255,.02); box-shadow:none;">
+            <summary style="cursor:pointer; font-weight:1000;">
+              <span data-t="ar">كيف أرسل التصميم؟</span>
+              <span data-t="fr">Comment envoyer le design ?</span>
+            </summary>
+            <p class="muted" style="margin:10px 0 0; line-height:1.9; font-weight:800;">
+              <span data-t="ar">اكتب تفاصيل التصميم في خانة الملاحظات، أو أرسل صورة/ملف داخل محادثة واتساب بعد فتحها.</span>
+              <span data-t="fr">Écrivez les détails dans Notes, ou envoyez une image/fichier dans la discussion WhatsApp.</span>
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div style="height:34px"></div>
+  </main>
+
+  <script>
+    // ====== SETTINGS YOU SHOULD EDIT ======
+    const STORE_NAME = "Velmoryx";
+
+    // رقم واتساب بصيغة دولية بدون + ولا مسافات
+    const WHATSAPP_NUMBER = "0557036239"; // <-- غيّره
+
+    // صور المعاينة
+    const FRONT_IMG = "ChatGPT Image 30 janv. 2026, 22_37_31.png";
+    const BACK_IMG  = "ChatGPT Image 30 janv. 2026, 22_37_52.png";
+
+    // اللون الوحيد المتوفر
+    const ONLY_COLOR = "White";
+    // =====================================
+
+    // Wilaya list (original price - 500)
+    const WILAYAS = [
+      { name: "Adrar", original: 1500 },
+      { name: "Chlef", original: 800 },
+      { name: "Laghouat", original: 1000 },
+      { name: "Oum El Bouaghi", original: 900 },
+      { name: "Batna", original: 900 },
+      { name: "Béjaïa", original: 850 },
+      { name: "Biskra", original: 950 },
+      { name: "Béchar", original: 1200 },
+      { name: "Blida", original: 600 },
+      { name: "Bouira", original: 700 },
+      { name: "Tamanrasset", original: 1800 },
+
+      { name: "Tébessa", original: 900 },
+      { name: "Tlemcen", original: 900 },
+      { name: "Tiaret", original: 850 },
+      { name: "Tizi Ouzou", original: 700 },
+      { name: "Alger", original: 500 },
+      { name: "Djelfa", original: 1000 },
+      { name: "Jijel", original: 900 },
+      { name: "Sétif", original: 850 },
+      { name: "Saïda", original: 900 },
+      { name: "Skikda", original: 900 },
+      { name: "Sidi Bel Abbès", original: 900 },
+      { name: "Annaba", original: 900 },
+      { name: "Guelma", original: 950 },
+      { name: "Constantine", original: 850 },
+      { name: "Médéa", original: 700 },
+      { name: "Mostaganem", original: 850 },
+      { name: "M'Sila", original: 850 },
+      { name: "Mascara", original: 850 },
+      { name: "Ouargla", original: 1100 },
+
+      { name: "Oran", original: 850 },
+      { name: "El Bayadh", original: 1200 },
+      { name: "Illizi", original: 2000 },
+      { name: "Bordj Bou Arreridj", original: 800 },
+      { name: "Boumerdès", original: 600 },
+      { name: "El Tarf", original: 950 },
+      { name: "Tindouf", original: 1600 },
+      { name: "Tissemsilt", original: 900 },
+      { name: "El Oued", original: 1100 },
+      { name: "Khenchela", original: 950 },
+      { name: "Souk Ahras", original: 950 },
+
+      { name: "Tipaza", original: 600 },
+      { name: "Mila", original: 900 },
+      { name: "Aïn Defla", original: 800 },
+      { name: "Naâma", original: 1200 },
+      { name: "Aïn Témouchent", original: 850 },
+      { name: "Ghardaïa", original: 1100 },
+      { name: "Relizane", original: 850 },
+      { name: "Timimoun", original: 1400 },
+      { name: "Ouled Djellal", original: 1000 },
+      { name: "Beni Abbes", original: 1200 },
+      { name: "In Salah", original: 1900 },
+
+      { name: "Touggourt", original: 1100 },
+      { name: "Djanet", original: 2200 },
+      { name: "El M'Ghair", original: 1100 },
+      { name: "El Meniaa", original: 1100 },
+    ];
+
+    function discountedPrice(p){ return Math.max(0, p - 500); }
+
+    // Inject wilayas into select
+    const wilayaSelect = document.getElementById("wilaya");
+    WILAYAS
+      .slice()
+      .sort((a,b)=> a.name.localeCompare(b.name, "fr"))
+      .forEach(w => {
+        const d = discountedPrice(w.original);
+        const opt = document.createElement("option");
+        opt.value = w.name;
+        opt.dataset.ship = String(d);
+        opt.textContent = `${w.name} — ${d} DA`;
+        wilayaSelect.appendChild(opt);
+      });
+
+    // Set store name
+    document.getElementById("logoText").textContent = STORE_NAME;
+    document.title = `${STORE_NAME} — Hoodies`;
+
+    // Preview
+    const previewImg = document.getElementById("previewImg");
+    const capText = document.getElementById("capText");
+    previewImg.src = FRONT_IMG;
+
+    // Toggle front/back
+    const btnFront = document.getElementById("btnFront");
+    const btnBack = document.getElementById("btnBack");
+
+    function setPreview(mode){
+      previewImg.style.opacity = "0";
+      setTimeout(()=>{
+        if(mode === "front"){
+          btnFront.classList.add("active");
+          btnBack.classList.remove("active");
+          btnFront.setAttribute("aria-selected", "true");
+          btnBack.setAttribute("aria-selected", "false");
+          previewImg.src = FRONT_IMG;
+          capText.innerHTML = `<span data-t="ar">الواجهة الأمامية</span><span data-t="fr">Avant</span>`;
+        }else{
+          btnBack.classList.add("active");
+          btnFront.classList.remove("active");
+          btnBack.setAttribute("aria-selected", "true");
+          btnFront.setAttribute("aria-selected", "false");
+          previewImg.src = BACK_IMG;
+          capText.innerHTML = `<span data-t="ar">الجهة الخلفية</span><span data-t="fr">Arrière</span>`;
+        }
+        previewImg.style.opacity = "1";
+      }, 140);
+    }
+    btnFront.addEventListener("click", ()=>setPreview("front"));
+    btnBack.addEventListener("click", ()=>setPreview("back"));
+
+    // Language toggle (AR / FR) + RTL/LTR
+    const html = document.documentElement;
+    const langBtn = document.getElementById("langBtn");
+    const langLabel = document.getElementById("langLabel");
+
+    function setLang(lang){
+      html.dataset.lang = lang;
+      if(lang === "ar"){
+        html.lang = "ar";
+        html.dir = "rtl";
+        langLabel.textContent = "FR";
+      }else{
+        html.lang = "fr";
+        html.dir = "ltr";
+        langLabel.textContent = "AR";
+      }
+    }
+    langBtn.addEventListener("click", ()=>{
+      setLang(html.dataset.lang === "ar" ? "fr" : "ar");
+    });
+
+    // WhatsApp send
+    function enc(s){ return encodeURIComponent(s ?? ""); }
+
+    document.getElementById("orderForm").addEventListener("submit", (e)=>{
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const size = document.getElementById("size").value;
+      const qty = document.getElementById("qty").value;
+      const side = document.getElementById("side").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const selected = wilayaSelect.options[wilayaSelect.selectedIndex];
+      const wilaya = selected.value;
+      const ship = selected.dataset.ship || "";
+
+      const lang = html.dataset.lang;
+
+      const msgAR =
+`طلب جديد من ${STORE_NAME}
+الاسم: ${fullName}
+الهاتف: ${phone}
+المقاس: ${size}
+الكمية: ${qty}
+الولاية: ${wilaya}
+سعر التوصيل: ${ship} DA
+اللون: ${ONLY_COLOR}
+الطباعة: ${side}
+ملاحظات: ${notes || "—"}`;
+
+      const msgFR =
+`Nouvelle commande — ${STORE_NAME}
+Nom: ${fullName}
+Téléphone: ${phone}
+Taille: ${size}
+Quantité: ${qty}
+Wilaya: ${wilaya}
+Livraison: ${ship} DA
+Couleur: ${ONLY_COLOR}
+Impression: ${side}
+Notes: ${notes || "—"}`;
+
+      const text = (lang === "ar") ? msgAR : msgFR;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${enc(text)}`;
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
